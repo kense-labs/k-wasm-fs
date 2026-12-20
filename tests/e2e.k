@@ -12,5 +12,9 @@ fn main() {
 
     let wr = wasm_fs::preopen_directory(ro, "out.txt", true);
     assert(!wr.ok && wr.rc == 3);
+    assert(wasm_fs::fs_diagnostic(99) == "write access denied on read-only preopen directory");
+    let bad_dir = wasm_fs::PreopenDir { fd: 1, writable: false };
+    let e1 = wasm_fs::preopen_directory(bad_dir, "a.txt", false);
+    assert(!e1.ok && e1.rc == 1);
     print("E2E OK");
 }
