@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `09202e0e303c27f9b7def6ce3b509f883a36c062`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `2b3b54c58a84f2315830f759a171322a6d197bb0`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为WASI 预打开目录能力映射器，强制相对路径位于沙箱根内并拦截 .. 目录穿越与绝对路径逃逸。
 - [独立判据及枚举](model.k) 生成 20 个观察值，期望为真的有 6 个，为假的有 14 个。
 - 输入边界为预打开槽位、读写权限位与相对/穿越/绝对路径组合共 32 组沙箱路径校验。
-- 契约文件 SHA-256 为 `a32d335be1b56d6e86411d3f90e76a211a96480cb56f89f428536be6f0d5ec68`。
+- 契约文件 SHA-256 为 `8e45102abb51f79946554ab7cb55fbe87bdd77e67b50ae0142818e1b5ab4fea5`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `    if core::has_parent_escape(rel_path) {` 改为 `    if false {` 后，第 2 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `    if wasm_fs_core::has_parent_escape(rel_path) {` 改为 `    if false {` 后，第 2 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 

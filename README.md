@@ -1,6 +1,6 @@
 # k-wasm-fs
 
-K1055 · 预打开目录映射 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1055 · 预打开目录映射 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 WASI 预打开目录能力映射器，强制相对路径位于沙箱根内并拦截 .. 目录穿越与绝对路径逃逸。
 
@@ -11,7 +11,7 @@ WASI 预打开目录能力映射器，强制相对路径位于沙箱根内并拦
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import wasm_fs;`：
 
 ```sh
-k add kense-labs/k-wasm-fs --version "^0.1.0"
+k add kense-labs/k-wasm-fs --version "^0.1.1"
 k lock
 k audit
 ```
