@@ -1,7 +1,7 @@
 namespace wasm_fs;
 
 import std;
-import .internal.core;
+import .internal.wasm_fs_core;
 
 struct PreopenDir {
     fd:       i64  = 3,
@@ -26,7 +26,7 @@ fn preopen_directory(dir: const PreopenDir&, rel_path: const u8[:], want_write: 
     if dir.fd < 3 {
         return OpenResult { ok: false, rc: 1, .. };
     }
-    if core::has_parent_escape(rel_path) {
+    if wasm_fs_core::has_parent_escape(rel_path) {
         return OpenResult { ok: false, rc: 2, .. };
     }
     if want_write && !dir.writable {

@@ -1,4 +1,4 @@
-namespace core;
+namespace wasm_fs_core;
 
 import std;
 
