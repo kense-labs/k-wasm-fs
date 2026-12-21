@@ -15,14 +15,14 @@ struct OpenResult {
     path_len: i64  = 0,
 }
 
-fn fs_diagnostic(rc: i64) -> const u8[:] {
+inline fn fs_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid preopen descriptor"; }
     if rc == 2 { return "path traversal or absolute escape denied"; }
     return "write access denied on read-only preopen directory";
 }
 
-fn preopen_directory(dir: const PreopenDir&, rel_path: const u8[:], want_write: bool) -> OpenResult {
+inline fn preopen_directory(dir: const PreopenDir&, rel_path: const u8[:], want_write: bool) -> OpenResult {
     if dir.fd < 3 {
         return OpenResult { ok: false, rc: 1, .. };
     }
